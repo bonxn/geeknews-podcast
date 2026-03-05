@@ -29,6 +29,12 @@ def _build_caption(articles: list[dict]) -> str:
         line = f"{i}. {article['title']}\n{article['link']}"
         candidate = "\n".join(lines + [line])
         if len(candidate) > max_len:
+            # 잘린 경우 말줄임 표시 추가
+            remaining = len(articles) - len(lines)
+            if remaining > 0:
+                suffix = f"\n... 외 {remaining}개"
+                if len("\n".join(lines) + suffix) <= max_len:
+                    lines.append(suffix.lstrip("\n"))
             break
         lines.append(line)
 
